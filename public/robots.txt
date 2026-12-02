@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://stephane-yemeli.vercel.app/sitemap.xml

@@ -1,181 +1,85 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin, Sparkles, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail } from "lucide-react";
 import heroPortrait from "@/assets/hero-portrait.png";
-import { ParticleBackground } from "@/components/ParticleBackground";
-import { ParallaxTilt } from "@/components/ParallaxTilt";
+import { HeroScene } from "@/components/portfolio/HeroScene";
+import { Lifecycle } from "@/components/portfolio/Lifecycle";
+import { ProjectShowcase } from "@/components/portfolio/ProjectShowcase";
+import { Eyebrow, Photo, Reveal } from "@/components/portfolio/Reveal";
+import { useCopy } from "@/components/portfolio/Copy";
 import { useI18n } from "@/i18n/I18nProvider";
-import { socials, EMAIL } from "@/components/socials";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { filterProjects } from "@/lib/portfolio";
+import { portfolioHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Stéphane Yemeli — Founder of YEMELINK · AI & SaaS Builder" },
-      { name: "description", content: "Computer Engineering student in Türkiye, founder of YEMELINK. Building AI, SaaS, and the future." },
-      { property: "og:title", content: "Stéphane Yemeli — Founder of YEMELINK" },
-      { property: "og:description", content: "I build systems. I tell stories. I create the future." },
-    ],
-  }),
+  head: () => portfolioHead("Stéphane YEMELI | Software Engineer, Computer Engineering Student & Founder", "Explore the portfolio of Stéphane YEMELI — Computer Engineering student, software developer, founder of YEMELINK and co-founder of LIVORA.", "/"),
   component: HomePage,
 });
 
 function HomePage() {
+  const c = useCopy();
   const { t } = useI18n();
-  const isMobile = useIsMobile();
-
   return (
-    <main className="relative">
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-radial-glow pointer-events-none" aria-hidden />
-        {!isMobile && <ParticleBackground />}
-        <div className="absolute -top-32 -left-20 size-[420px] rounded-full bg-primary/20 blur-3xl animate-blob" aria-hidden />
-        <div className="absolute -bottom-40 -right-20 size-[420px] rounded-full bg-accent/20 blur-3xl animate-blob" aria-hidden />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 grid gap-12 lg:grid-cols-2 lg:items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="order-2 lg:order-1"
-          >
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs font-medium text-muted-foreground">
-              <span className="size-2 rounded-full bg-emerald-400 shadow-glow" />
-              Available for opportunities
-            </span>
-            <p className="mt-5 text-lg sm:text-xl text-muted-foreground font-medium">{t.home.greeting}</p>
-            <h1 className="mt-2 text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
-              {t.home.iAm} <br />
-              <span className="gradient-text">{t.home.name}</span>
-            </h1>
-            <p className="mt-6 text-lg sm:text-xl font-semibold text-foreground/90">
-              {t.common.tagline}
+    <main>
+      <section className="grain relative -mt-16 flex min-h-[100svh] items-center overflow-hidden pt-16">
+        <div className="absolute inset-0 bg-radial-glow" aria-hidden />
+        <div className="absolute inset-y-0 right-[-35%] w-[130%] opacity-45 sm:right-[-15%] sm:w-full lg:right-[-8%] lg:w-[64%] lg:opacity-100">
+          <HeroScene />
+        </div>
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
+              <span className="size-1.5 rounded-full bg-primary" aria-hidden /> {c.available}
             </p>
-            <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-xl">
-              {t.home.subtitle}
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl gradient-primary text-primary-foreground font-semibold shadow-glow transition motion-safe:hover:scale-[1.02]"
-              >
-                {t.common.explore} <ArrowRight className="size-4" />
-              </Link>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass font-semibold text-foreground transition motion-safe:hover:bg-secondary"
-              >
-                <Mail className="size-4" /> {t.common.getInTouch}
-              </a>
+            <p className="mt-8 font-mono text-sm text-primary">{t.home.greeting}</p>
+            <h1 className="mt-3 font-display text-6xl font-semibold leading-[0.9] tracking-tight sm:text-8xl lg:text-9xl">STÉPHANE<br /><span className="gradient-text">YEMELI</span></h1>
+            <p className="mt-6 font-mono text-xs uppercase leading-6 tracking-[0.16em] text-muted-foreground sm:text-sm">Computer Engineering Student · Software Developer · Founder of YEMELINK</p>
+            <p className="mt-8 max-w-2xl text-balance font-display text-2xl font-medium leading-tight sm:text-4xl">{c.hero}</p>
+            <p className="mt-5 max-w-xl text-muted-foreground sm:text-lg">{c.supporting}</p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link to="/projects" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full gradient-primary px-6 font-semibold text-primary-foreground shadow-glow">{c.work} <ArrowRight className="size-4" /></Link>
+              <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-6 font-semibold backdrop-blur hover:border-primary/60"><Mail className="size-4" /> {c.connect}</Link>
             </div>
-
-            <div className="mt-7 flex flex-wrap gap-3">
-              {[
-                { icon: MapPin, text: t.home.location },
-                { icon: Sparkles, text: t.home.role },
-              ].map((c) => {
-                const Icon = c.icon;
-                return (
-                  <span key={c.text} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs text-muted-foreground">
-                    <Icon className="size-3.5 text-primary" />{c.text}
-                  </span>
-                );
-              })}
-            </div>
-
-            <div className="mt-7 flex gap-2">
-              {socials.slice(0, 6).map((s) => {
-                const Icon = s.icon;
-                return (
-                  <a
-                    key={s.name}
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.name}
-                    className="size-10 grid place-items-center rounded-lg glass text-muted-foreground hover:text-foreground hover:shadow-glow transition"
-                  >
-                    <Icon className="size-4" />
-                  </a>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="order-1 lg:order-2 relative"
-          >
-            <ParallaxTilt className="relative mx-auto max-w-md">
-              <div className="absolute -inset-4 rounded-[2rem] gradient-primary opacity-40 blur-2xl" aria-hidden />
-              <div className="relative rounded-[2rem] overflow-hidden glass shadow-elegant lg:shadow-glow border border-border">
-                <img
-                  src={heroPortrait}
-                  alt="Stéphane Yemeli, founder of YEMELINK"
-                  className="w-full h-auto object-cover aspect-[3/4]"
-                  loading="eager"
-                />
-              </div>
-              <motion.div
-                initial={{ opacity: 0, y: -8, x: 8 }}
-                animate={{ opacity: 1, y: 0, x: 0 }}
-                transition={{ delay: 0.6 }}
-                className="absolute -top-3 -right-3 sm:-top-4 sm:-right-6 glass rounded-2xl px-3 py-2 sm:px-4 sm:py-3 shadow-elegant sm:animate-float"
-              >
-                <p className="text-[10px] sm:text-xs text-muted-foreground leading-tight">Building</p>
-                <p className="text-xs sm:text-sm font-bold gradient-text leading-tight">AI · SaaS · Future</p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 8, x: -8 }}
-                animate={{ opacity: 1, y: 0, x: 0 }}
-                transition={{ delay: 0.8 }}
-                className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-6 glass rounded-2xl px-3 py-2 sm:px-4 sm:py-3 shadow-elegant sm:animate-float"
-                style={{ animationDelay: "1.5s" }}
-              >
-                <p className="text-[10px] sm:text-xs text-muted-foreground leading-tight">YEMELINK</p>
-                <p className="text-xs sm:text-sm font-bold gradient-text leading-tight">Tech Hub</p>
-              </motion.div>
-            </ParallaxTilt>
+            <p className="mt-12 font-mono text-xs tracking-[0.14em] text-muted-foreground">CAMEROON 🇨🇲 → TÜRKİYE 🇹🇷 → THE WORLD 🌍</p>
           </motion.div>
         </div>
+        <a href="#introduction" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:flex" aria-label="Scroll to introduction">
+          Scroll <ArrowDown className="size-4" />
+        </a>
+      </section>
 
-        <div className="relative pb-10 flex justify-center">
-          <div className="text-xs text-muted-foreground sm:animate-bounce">↓ scroll</div>
+      <section id="introduction" className="mx-auto grid max-w-7xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.8fr_1fr] lg:items-center lg:px-8">
+        <Reveal className="mx-auto w-full max-w-md"><Photo src={heroPortrait} alt="Stéphane YEMELI in a suit in front of the YEMELINK logo" /></Reveal>
+        <Reveal delay={0.08}>
+          <Eyebrow>From ideas to architecture</Eyebrow>
+          <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-6xl">From architecture to products.</h2>
+          <p className="mt-6 text-lg text-muted-foreground">I build digital products, websites, applications and software systems — and I want to understand the whole journey from problem to working product.</p>
+          <blockquote className="mt-8 border-l-2 border-primary pl-5 font-display text-2xl">“{t.common.tagline}”</blockquote>
+          <Link to="/about" className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-primary">{t.common.explore} <ArrowRight className="size-4" /></Link>
+        </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <Reveal className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div><Eyebrow>{c.selected}</Eyebrow><h2 className="mt-4 font-display text-4xl font-semibold sm:text-6xl">{c.purpose}</h2></div>
+          <Link to="/projects" className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary">{c.viewAll} <ArrowRight className="size-4" /></Link>
+        </Reveal>
+        <ProjectShowcase items={filterProjects("Products")} />
+      </section>
+
+      <section className="border-y border-border bg-card/30">
+        <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+          <Reveal className="mb-12 max-w-3xl"><Eyebrow>How I think</Eyebrow><h2 className="mt-4 font-display text-4xl font-semibold sm:text-6xl">{c.philosophy}</h2><p className="mt-5 text-lg text-muted-foreground">“A working application is not necessarily a well-engineered product.”</p></Reveal>
+          <Lifecycle />
         </div>
       </section>
 
-      {/* QUICK LINKS */}
-      <section className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="grid gap-5 sm:grid-cols-3">
-          {[
-            { to: "/about", title: t.home.quickAbout, desc: t.home.quickAboutDesc },
-            { to: "/projects", title: t.home.quickProjects, desc: t.home.quickProjectsDesc },
-            { to: "/vision", title: t.home.quickVision, desc: t.home.quickVisionDesc },
-          ].map((c, i) => (
-            <motion.div
-              key={c.to}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0, margin: "9999px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-            >
-              <Link
-                to={c.to}
-                className="group block glass rounded-2xl p-6 shadow-elegant transition-all motion-safe:hover:shadow-glow motion-safe:hover:-translate-y-1"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold gradient-text">{c.title}</h3>
-                  <ArrowRight className="size-5 text-muted-foreground transition motion-safe:group-hover:text-primary motion-safe:group-hover:translate-x-1" />
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">{c.desc}</p>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+      <section className="mx-auto max-w-5xl px-4 py-28 text-center sm:px-6">
+        <Reveal>
+          <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-7xl">{c.contact}</h2>
+          <p className="mx-auto mt-6 max-w-2xl text-muted-foreground sm:text-lg">{c.contactText}</p>
+          <Link to="/contact" className="mt-9 inline-flex min-h-12 items-center gap-2 rounded-full gradient-primary px-7 font-semibold text-primary-foreground shadow-glow">{c.connect} <ArrowRight className="size-4" /></Link>
+        </Reveal>
       </section>
     </main>
   );

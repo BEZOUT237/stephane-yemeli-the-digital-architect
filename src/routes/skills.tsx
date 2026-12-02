@@ -1,125 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { Code2, Server, Brain, Palette } from "lucide-react";
-import { PageShell, SectionTitle } from "@/components/PageShell";
-import { useI18n } from "@/i18n/I18nProvider";
 import skillsServices from "@/assets/skills-services.png";
 import skillsWorking from "@/assets/skills-working.png";
+import { PageShell, SectionTitle } from "@/components/PageShell";
+import { Photo, Reveal } from "@/components/portfolio/Reveal";
+import { useCopy } from "@/components/portfolio/Copy";
+import { skillGroups } from "@/lib/portfolio";
+import { portfolioHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/skills")({
-  head: () => ({
-    meta: [
-      { title: "Skills & Stack — Stéphane Yemeli" },
-      { name: "description", content: "Frontend, Backend, AI/ML and Creative — the toolkit Stéphane uses to ship ideas into reality." },
-      { property: "og:title", content: "Skills & Stack — Stéphane Yemeli" },
-      { property: "og:description", content: "The toolkit I use to ship ideas into reality." },
-    ],
-  }),
+  head: () => portfolioHead("Tech Stack — Stéphane YEMELI", "Frontend, backend, tools, product skills and developing AI foundations — clearly separated by practical experience and areas of growth.", "/skills"),
   component: SkillsPage,
 });
 
-const CATEGORY_ICONS: Record<string, typeof Code2> = {
-  Frontend: Code2,
-  Backend: Server,
-  "AI / ML": Brain,
-  "IA / ML": Brain,
-  Creative: Palette,
-  Créatif: Palette,
-  Yaratıcı: Palette,
-};
-
-// Proficiency map (base 100). Backend and Creative reduced by 15%.
-const BASE: Record<string, number> = {
-  Frontend: 92,
-  Backend: 85,
-  "AI / ML": 78,
-  "IA / ML": 78,
-  Creative: 88,
-  Créatif: 88,
-  Yaratıcı: 88,
-};
-
-function levelFor(cat: string): number {
-  const base = BASE[cat] ?? 80;
-  if (cat === "Backend" || cat === "Creative" || cat === "Créatif" || cat === "Yaratıcı") {
-    return Math.round(base * 0.85);
-  }
-  return base;
-}
+const STATUS = { "In practice": "Used in real projects", Developing: "Currently developing", Exploring: "Future specialization" } as const;
 
 function SkillsPage() {
-  const { t } = useI18n();
-  const entries = Object.entries(t.skills.categories) as [string, readonly string[]][];
-
+  const c = useCopy();
   return (
     <PageShell>
-      <SectionTitle eyebrow="Skills" title={t.skills.title} subtitle={t.skills.subtitle} />
-
-      <div className="grid gap-6 sm:grid-cols-2">
-        {entries.map(([cat, items], i) => {
-          const Icon = CATEGORY_ICONS[cat] ?? Code2;
-          const level = levelFor(cat);
-          return (
-            <motion.div
-              key={cat}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0, margin: "9999px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="glass rounded-2xl p-6 shadow-elegant hover:shadow-glow transition"
-            >
-              <div className="flex items-center gap-3">
-                <div className="size-11 grid place-items-center rounded-xl gradient-primary text-primary-foreground shadow-glow">
-                  <Icon className="size-5" />
-                </div>
-                <h2 className="text-xl font-bold text-foreground">{cat}</h2>
-                <span className="ml-auto text-sm font-semibold text-muted-foreground">{level}%</span>
-              </div>
-              <div className="mt-4 h-2 rounded-full bg-secondary overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${level}%` }}
-                  viewport={{ once: true, amount: 0, margin: "9999px" }}
-                  transition={{ duration: 1, delay: 0.2 + i * 0.08 }}
-                  className="h-full gradient-primary"
-                />
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {items.map((s) => (
-                  <li key={s} className="px-3 py-1.5 rounded-full glass text-xs font-medium text-foreground">{s}</li>
-                ))}
-              </ul>
-            </motion.div>
-          );
-        })}
+      <SectionTitle eyebrow={c.stack} title="My engineering workstation." subtitle="No arbitrary percentages — just an honest map of what I use, what I’m building, and where I’m going." />
+      <ul className="mb-10 flex flex-wrap gap-3 font-mono text-xs text-muted-foreground" aria-label="Legend">
+        {Object.entries(STATUS).map(([key, value]) => <li key={key} className="flex items-center gap-2 rounded-full border border-border px-3 py-2"><span className={`size-2 rounded-full ${key === "In practice" ? "bg-primary" : key === "Developing" ? "bg-accent" : "border border-muted-foreground"}`} />{value}</li>)}
+      </ul>
+      <div className="overflow-hidden rounded-3xl border border-border bg-card/60">
+        <div className="flex items-center gap-2 border-b border-border px-5 py-3 font-mono text-xs text-muted-foreground"><span className="size-2.5 rounded-full bg-destructive/70" /><span className="size-2.5 rounded-full bg-accent/70" /><span className="size-2.5 rounded-full bg-primary/70" /><span className="ml-3">~/stephane/stack</span></div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group, index) => (
+            <Reveal key={group.title} delay={index * 0.04} className="border-b border-border p-6 md:border-r">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-primary">{STATUS[group.status]}</p>
+              <h2 className="mt-3 font-display text-2xl font-semibold">{group.title}</h2>
+              <ul className="mt-5 flex flex-wrap gap-2">{group.skills.map((skill) => <li key={skill} className={`rounded-lg border px-2.5 py-1.5 font-mono text-xs ${group.status === "In practice" ? "border-primary/30 bg-primary/10" : group.status === "Developing" ? "border-accent/30 bg-accent/10" : "border-dashed border-border text-muted-foreground"}`}>{skill}</li>)}</ul>
+            </Reveal>
+          ))}
+        </div>
       </div>
-
-      {/* Two images */}
-      <div className="mt-16 sm:mt-24 grid gap-8 lg:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0, margin: "9999px" }}
-          transition={{ duration: 0.6 }}
-          className="relative"
-        >
-          <div className="absolute -inset-3 rounded-3xl gradient-primary opacity-25 blur-2xl" aria-hidden />
-          <div className="relative rounded-3xl overflow-hidden glass shadow-elegant lg:shadow-glow">
-            <img src={skillsServices} alt="YEMELINK services" className="w-full h-auto object-cover aspect-[3/4]" loading="lazy" />
-          </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0, margin: "9999px" }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative"
-        >
-          <div className="absolute -inset-3 rounded-3xl gradient-primary opacity-25 blur-2xl" aria-hidden />
-          <div className="relative rounded-3xl overflow-hidden glass shadow-elegant lg:shadow-glow">
-            <img src={skillsWorking} alt="Stéphane at work" className="w-full h-auto object-cover aspect-[3/4]" loading="lazy" />
-          </div>
-        </motion.div>
+      <div className="mt-20 grid gap-6 md:grid-cols-2">
+        <Reveal><Photo src={skillsServices} alt="YEMELINK services: software, mobile apps, design, content, marketing and copywriting" /></Reveal>
+        <Reveal delay={0.08}><Photo src={skillsWorking} alt="Stéphane YEMELI working on a laptop" /></Reveal>
       </div>
     </PageShell>
   );
