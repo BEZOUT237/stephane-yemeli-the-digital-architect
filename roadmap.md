@@ -9,4 +9,4 @@
 - [x] Apply required package security update and save changes.
 - [x] Recheck all eight routes, images, navigation, project details, and reduced motion on desktop and mobile.
 - [x] Harden the Vercel build config and shrink the profile-picture icons; rebuild with all eight pages.
-- [ ] Deploy the verified portfolio to https://stephane-yemeli.vercel.app/ — waiting on the Vercel build that the repository push triggers.
+- [ ] Deploy the verified portfolio to https://stephane-yemeli.vercel.app/ — the GitHub repository is confirmed current (all eight routes, photos, icons, vercel.json, bun.lock), but Vercel still serves the previous build, so the break is Vercel's build of this repository's main branch.
