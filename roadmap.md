@@ -7,3 +7,5 @@
 - [x] Update metadata, sitemap, and static Vercel routing.
 - [x] Test project facts and audit desktop/mobile flows, rendering, and errors.
 - [x] Apply required package security update and save changes.
+- [x] Recheck all eight routes, images, navigation, project details, and reduced motion on desktop and mobile.
+- [ ] Deploy the verified portfolio to https://stephane-yemeli.vercel.app/ — waiting for Vercel access or a connected GitHub deployment.
