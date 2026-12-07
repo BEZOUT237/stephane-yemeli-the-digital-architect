@@ -8,4 +8,5 @@
 - [x] Test project facts and audit desktop/mobile flows, rendering, and errors.
 - [x] Apply required package security update and save changes.
 - [x] Recheck all eight routes, images, navigation, project details, and reduced motion on desktop and mobile.
-- [ ] Deploy the verified portfolio to https://stephane-yemeli.vercel.app/ — waiting for Vercel access or a connected GitHub deployment.
+- [x] Harden the Vercel build config and shrink the profile-picture icons; rebuild with all eight pages.
+- [ ] Deploy the verified portfolio to https://stephane-yemeli.vercel.app/ — waiting on the Vercel build that the repository push triggers.
